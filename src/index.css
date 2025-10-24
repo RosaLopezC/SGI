@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/* Paleta SGI */
+@theme {
+  --color-sgi-ink: #0B1220;
+  --color-sgi-night: #0F172A;
+  --color-sgi-purple: #6D28D9;
+  --color-sgi-purpleLight: #8B5CF6;
+  --color-sgi-blue: #2563EB;
+  --color-sgi-blueLight: #60A5FA;
+  --color-sgi-sky: #0EA5E9;
+  --color-sgi-mist: #F1F5F9;
+  --color-sgi-line: #E2E8F0;
+
+  --shadow-sgi: 0 10px 30px rgba(37,99,235,0.15);
+}
+
+/* ====== Fondo global con gradiente sutil y patrón ====== */
+html, body, #root { height: 100%; }
+body {
+  @apply text-sgi-ink antialiased;
+  background:
+    radial-gradient(60% 60% at 50% -10%, rgba(96,165,250,.18), transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #f8fbff 60%, #eef6ff 100%);
+  position: relative;
+}
+
+/* Rejilla sutil (pattern) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .25;
+  background-image:
+    linear-gradient(to right, rgba(15,23,42,0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15,23,42,0.05) 1px, transparent 1px);
+  background-size: 32px 32px, 32px 32px;
+}
+
+/* ====== Animaciones utilitarias ====== */
+@keyframes sgi-fade-up {
+  from { opacity: 0; transform: translateY(12px) scale(.98); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+@keyframes sgi-blob {
+  0%   { transform: translate(0,0) scale(1); }
+  33%  { transform: translate(10px,-8px) scale(1.05); }
+  66%  { transform: translate(-6px,6px) scale(.97); }
+  100% { transform: translate(0,0) scale(1); }
+}
+
+/* Helpers */
+.sgi-appear { animation: sgi-fade-up .6s cubic-bezier(.2,.65,.2,1) both; }
+.sgi-blob   { animation: sgi-blob 8s ease-in-out infinite; }
+.sgi-card   { @apply rounded-2xl border border-sgi-line bg-white/90 backdrop-blur; }
+.sgi-hover  { @apply transition-all duration-300 ease-out; }
