@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Paleta SGI */
+/* ==================== PALETA SGI TECH ==================== */
 @theme {
   --color-sgi-ink: #0B1220;
   --color-sgi-night: #0F172A;
@@ -9,49 +9,482 @@
   --color-sgi-blue: #2563EB;
   --color-sgi-blueLight: #60A5FA;
   --color-sgi-sky: #0EA5E9;
+  --color-sgi-cyan: #06B6D4;
   --color-sgi-mist: #F1F5F9;
   --color-sgi-line: #E2E8F0;
+  --color-sgi-glass: rgba(255, 255, 255, 0.7);
 
-  --shadow-sgi: 0 10px 30px rgba(37,99,235,0.15);
+  /* Sombras mejoradas */
+  --shadow-sgi: 0 10px 40px rgba(37, 99, 235, 0.15);
+  --shadow-sgi-lg: 0 20px 60px rgba(37, 99, 235, 0.2);
+  --shadow-sgi-glow: 0 0 30px rgba(37, 99, 235, 0.3);
 }
 
-/* ====== Fondo global con gradiente sutil y patrón ====== */
-html, body, #root { height: 100%; }
+/* ==================== FONDO TECNOLÓGICO ==================== */
+html, body, #root { 
+  height: 100%; 
+  scroll-behavior: smooth;
+}
+
 body {
-  @apply text-sgi-ink antialiased;
+  color: #0B1220;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   background:
-    radial-gradient(60% 60% at 50% -10%, rgba(96,165,250,.18), transparent 60%),
-    linear-gradient(180deg, #ffffff 0%, #f8fbff 60%, #eef6ff 100%);
+    radial-gradient(circle at 20% 10%, rgba(96, 165, 250, 0.15), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.15), transparent 40%),
+    radial-gradient(circle at 40% 60%, rgba(6, 182, 212, 0.1), transparent 50%),
+    linear-gradient(180deg, #ffffff 0%, #f8fbff 40%, #eef6ff 100%);
+  background-attachment: fixed;
   position: relative;
+  overflow-x: hidden;
 }
 
-/* Rejilla sutil (pattern) */
+/* Grid pattern tecnológico */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
-  opacity: .25;
+  opacity: 0.3;
   background-image:
-    linear-gradient(to right, rgba(15,23,42,0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15,23,42,0.05) 1px, transparent 1px);
-  background-size: 32px 32px, 32px 32px;
+    linear-gradient(to right, rgba(37, 99, 235, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: grid-move 20s linear infinite;
 }
 
-/* ====== Animaciones utilitarias ====== */
+@keyframes grid-move {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(40px, 40px); }
+}
+
+/* Partículas flotantes de fondo */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: 
+    radial-gradient(2px 2px at 20% 30%, rgba(37, 99, 235, 0.3), transparent),
+    radial-gradient(2px 2px at 60% 70%, rgba(139, 92, 246, 0.3), transparent),
+    radial-gradient(1px 1px at 50% 50%, rgba(6, 182, 212, 0.3), transparent),
+    radial-gradient(1px 1px at 80% 10%, rgba(37, 99, 235, 0.2), transparent),
+    radial-gradient(2px 2px at 90% 60%, rgba(139, 92, 246, 0.2), transparent);
+  background-size: 200% 200%;
+  animation: particles-float 15s ease-in-out infinite;
+  opacity: 0.4;
+}
+
+@keyframes particles-float {
+  0%, 100% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+}
+
+/* ==================== ANIMACIONES AVANZADAS ==================== */
+
+/* Fade up con efecto glassmorphism */
 @keyframes sgi-fade-up {
-  from { opacity: 0; transform: translateY(12px) scale(.98); }
-  to   { opacity: 1; transform: translateY(0)    scale(1); }
-}
-@keyframes sgi-blob {
-  0%   { transform: translate(0,0) scale(1); }
-  33%  { transform: translate(10px,-8px) scale(1.05); }
-  66%  { transform: translate(-6px,6px) scale(.97); }
-  100% { transform: translate(0,0) scale(1); }
+  from { 
+    opacity: 0; 
+    transform: translateY(30px) scale(0.95);
+    filter: blur(5px);
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
 }
 
-/* Helpers */
-.sgi-appear { animation: sgi-fade-up .6s cubic-bezier(.2,.65,.2,1) both; }
-.sgi-blob   { animation: sgi-blob 8s ease-in-out infinite; }
-.sgi-card   { @apply rounded-2xl border border-sgi-line bg-white/90 backdrop-blur; }
-.sgi-hover  { @apply transition-all duration-300 ease-out; }
+/* Fade in lateral */
+@keyframes sgi-fade-left {
+  from { 
+    opacity: 0; 
+    transform: translateX(-30px);
+  }
+  to { 
+    opacity: 1; 
+    transform: translateX(0);
+  }
+}
+
+@keyframes sgi-fade-right {
+  from { 
+    opacity: 0; 
+    transform: translateX(30px);
+  }
+  to { 
+    opacity: 1; 
+    transform: translateX(0);
+  }
+}
+
+/* Blob animado mejorado */
+@keyframes sgi-blob {
+  0%, 100% { 
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+  25% { 
+    transform: translate(10px, -10px) scale(1.05) rotate(5deg);
+    border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+  }
+  50% { 
+    transform: translate(-8px, 8px) scale(0.95) rotate(-5deg);
+    border-radius: 50% 50% 30% 60% / 30% 60% 70% 40%;
+  }
+  75% { 
+    transform: translate(8px, 5px) scale(1.02) rotate(3deg);
+    border-radius: 60% 40% 50% 50% / 40% 50% 60% 50%;
+  }
+}
+
+/* Pulso de luz */
+@keyframes sgi-pulse {
+  0%, 100% { 
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+/* Glow effect */
+@keyframes sgi-glow {
+  0%, 100% { 
+    box-shadow: 0 0 20px rgba(37, 99, 235, 0.3);
+  }
+  50% { 
+    box-shadow: 0 0 40px rgba(37, 99, 235, 0.6);
+  }
+}
+
+/* Shimmer effect */
+@keyframes sgi-shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* Rotate continuous */
+@keyframes sgi-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Scale bounce */
+@keyframes sgi-bounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+/* Gradient animation */
+@keyframes animate-gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: animate-gradient 8s ease infinite;
+}
+
+/* Slide down */
+@keyframes sgi-slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================== CLASES UTILITARIAS ==================== */
+
+/* Animaciones de entrada */
+.sgi-appear { 
+  animation: sgi-fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.sgi-appear-left {
+  animation: sgi-fade-left 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.sgi-appear-right {
+  animation: sgi-fade-right 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.sgi-slide-down {
+  animation: sgi-slide-down 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Blob animado */
+.sgi-blob { 
+  animation: sgi-blob 10s ease-in-out infinite;
+}
+
+.sgi-blob-slow {
+  animation: sgi-blob 15s ease-in-out infinite;
+}
+
+/* Efectos hover */
+.sgi-hover { 
+  transition: all 300ms ease-out;
+}
+
+.sgi-hover-lift {
+  transition: all 300ms ease-out;
+}
+
+.sgi-hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-sgi-lg);
+}
+
+/* Cards con glassmorphism */
+.sgi-card { 
+  border-radius: 1rem;
+  border: 1px solid #E2E8F0;
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.08);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sgi-card:hover {
+  border-color: rgba(37, 99, 235, 0.3);
+  box-shadow: 0 12px 48px rgba(31, 38, 135, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Glass card más fuerte */
+.sgi-glass {
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+}
+
+/* Gradientes tecnológicos */
+.sgi-gradient-tech {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.sgi-gradient-cyber {
+  background: linear-gradient(135deg, #2563EB 0%, #7C3AED 50%, #06B6D4 100%);
+}
+
+.sgi-gradient-blue {
+  background: linear-gradient(135deg, #2563EB 0%, #60A5FA 100%);
+}
+
+/* Botones tecnológicos */
+.sgi-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 500;
+  transition: all 300ms ease-out;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.sgi-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s;
+}
+
+.sgi-btn:hover::before {
+  transform: translateX(100%);
+}
+
+.sgi-btn-primary {
+  background: linear-gradient(to right, #2563EB, #6D28D9);
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-center: center;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 500;
+  transition: all 300ms ease-out;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.sgi-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px rgba(37, 99, 235, 0.4);
+}
+
+.sgi-btn-primary:active {
+  transform: translateY(0);
+}
+
+.sgi-btn-outline {
+  border: 2px solid #2563EB;
+  color: #2563EB;
+  background-color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 500;
+  transition: all 300ms ease-out;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.sgi-btn-outline:hover {
+  background-color: #2563EB;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Badge tecnológico */
+.sgi-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  border: 1px solid #E2E8F0;
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: all 300ms;
+}
+
+.sgi-badge:hover {
+  border-color: #2563EB;
+  background-color: rgba(37, 99, 235, 0.1);
+  transform: scale(1.05);
+}
+
+/* Iconos con efecto */
+.sgi-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 300ms;
+}
+
+.sgi-icon:hover {
+  transform: rotate(5deg) scale(1.1);
+}
+
+/* Loading spinner */
+.sgi-spinner {
+  display: inline-block;
+  height: 1.5rem;
+  width: 1.5rem;
+  border-radius: 9999px;
+  border: 2px solid #2563EB;
+  border-right-color: transparent;
+  animation: sgi-rotate 0.8s linear infinite;
+}
+
+/* Efecto de resplandor */
+.sgi-glow {
+  animation: sgi-glow 2s ease-in-out infinite;
+}
+
+/* Shimmer effect para skeletons */
+.sgi-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.8) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: sgi-shimmer 2s infinite;
+}
+
+/* ==================== RESPONSIVE UTILITIES ==================== */
+
+/* Ocultar scroll bar pero mantener funcionalidad */
+.sgi-scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.sgi-scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom scrollbar tecnológico */
+.sgi-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.sgi-scrollbar::-webkit-scrollbar-track {
+  background-color: #F1F5F9;
+  border-radius: 9999px;
+}
+
+.sgi-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #2563EB, #6D28D9);
+  border-radius: 9999px;
+}
+
+.sgi-scrollbar::-webkit-scrollbar-thumb:hover {
+  opacity: 0.8;
+}
+
+/* ==================== MEJORAS DE ACCESIBILIDAD ==================== */
+
+/* Focus visible mejorado */
+*:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px white, 0 0 0 4px #2563EB;
+  transition: all 0.2s;
+}
+
+/* Reduce motion para accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==================== PRINT STYLES ==================== */
+@media print {
+  body::before,
+  body::after {
+    display: none;
+  }
+  
+  .sgi-card {
+    border: 1px solid #e2e8f0;
+    box-shadow: none;
+  }
+}
