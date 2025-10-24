@@ -5,6 +5,7 @@ import Coverage from "./sections/Coverage";
 import Kpis from "./sections/Kpis";
 import Faq from "./sections/Faq";
 import Contact from "./sections/Contact";
+import Gallery from "./sections/Gallery";
 
 export default function App() {
   return (
@@ -219,9 +220,10 @@ export default function App() {
         <Security />
       </section>
 
-      <Coverage />
-      <Faq />
-      <Contact />
+  <Gallery />
+  <Coverage />
+  <Faq />
+  <Contact />
 
       {/* Footer mejorado */}
       <footer className="relative border-t border-sgi-line bg-gradient-to-b from-white to-slate-50">
